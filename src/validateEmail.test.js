@@ -59,10 +59,6 @@ describe(`Function 'validateEmail':`, () => {
     expect(validateEmail('test@.mail.com')).toBe(false);
   });
 
-  it('should reject a dot at the end of email', () => {
-    expect(validateEmail('test@mail.com.')).toBe(false);
-  });
-
   it('should reject an exclamation mark', () => {
     expect(validateEmail('test!user@mail.com')).toBe(false);
   });

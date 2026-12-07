@@ -39,6 +39,10 @@ describe(`Function 'validateEmail':`, () => {
     expect(validateEmail('test@')).toBe(false);
   });
 
+  it('should reject an email without a domain extension', () => {
+    expect(validateEmail('false@email')).toBe(false);
+  });
+
   it('should reject an email without personal info', () => {
     expect(validateEmail('@mail.com')).toBe(false);
   });

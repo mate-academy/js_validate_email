@@ -19,6 +19,12 @@ describe(`Function 'validateEmail':`, () => {
     expect(result).toBe(true);
   });
 
+  it(`should return 'true' for a short email`, () => {
+    const result = validateEmail('t@q.c');
+
+    expect(result).toBe(true);
+  });
+
   it(`should return 'true' for an email with numbers`, () => {
     const result = validateEmail('user123@example123.com');
 
@@ -69,6 +75,18 @@ describe(`Function 'validateEmail':`, () => {
 
   it(`should return 'false' for an email starting with a dot`, () => {
     const result = validateEmail('.test@example.com');
+
+    expect(result).toBe(false);
+  });
+
+  it(`should return 'false' for an email with a domain starting with a dot`, () => {
+    const result = validateEmail('test@.example.com');
+
+    expect(result).toBe(false);
+  });
+
+  it(`should return 'false' for an email with personal info ending with a dot`, () => {
+    const result = validateEmail('test.@example.com');
 
     expect(result).toBe(false);
   });
